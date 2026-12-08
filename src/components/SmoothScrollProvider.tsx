@@ -6,25 +6,27 @@ import { useReducedMotion } from "framer-motion";
 
 interface SmoothScrollProviderProps {
   children: ReactNode;
+  enabled?: boolean;
 }
 
 /**
- * Provides smooth inertia scrolling via Lenis across both desktop and
- * responsive mobile/tablet viewports. Automatically disabled when
- * `prefers-reduced-motion` is enabled.
+ * Provides smooth inertia wheel scrolling via Lenis once the invitation is open,
+ * while preserving native touch scrolling on mobile/responsive devices so touch
+ * gestures are never blocked. Automatically disabled for `prefers-reduced-motion`.
  */
-export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
+export function SmoothScrollProvider({
+  children,
+  enabled = true,
+}: SmoothScrollProviderProps) {
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (shouldReduceMotion) return;
+    if (!enabled || shouldReduceMotion) return;
 
     const lenis = new Lenis({
       lerp: 0.1,
       smoothWheel: true,
-      syncTouch: true,
       wheelMultiplier: 0.95,
-      touchMultiplier: 1.0,
     });
 
     let rafId = 0;
@@ -34,6 +36,11 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     };
 
     rafId = window.requestAnimationFrame(raf);
+
+    const resizeObserver = new ResizeObserver(() => {
+      lenis.resize();
+    });
+    resizeObserver.observe(document.body);
 
     const handleAnchorClick = (event: MouseEvent) => {
       const target = (event.target as HTMLElement | null)?.closest(
@@ -55,10 +62,11 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
 
     return () => {
       document.removeEventListener("click", handleAnchorClick);
+      resizeObserver.disconnect();
       window.cancelAnimationFrame(rafId);
       lenis.destroy();
     };
-  }, [shouldReduceMotion]);
+  }, [enabled, shouldReduceMotion]);
 
   return <>{children}</>;
 }

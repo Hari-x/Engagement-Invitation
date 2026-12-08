@@ -27,7 +27,7 @@ export function InvitationExperience() {
       </AnimatePresence>
 
       {/* Pre-mounted behind the envelope so images and fonts decode before entering */}
-      <SmoothScrollProvider>
+      <SmoothScrollProvider enabled={introComplete}>
         {introComplete && <ReadingProgressHairline />}
         <main
           aria-hidden={!introComplete}
