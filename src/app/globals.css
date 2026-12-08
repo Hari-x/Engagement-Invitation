@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F4F1EA;
+  --foreground: #192A21;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-linen: #F4F1EA;
+  --color-linen-deep: #EAE5DA;
+  --color-palm: #192A21;
+  --color-palm-muted: #3E4F45;
+  --color-kasavu: #B5945B;
+  --color-hairline-light: rgba(25, 42, 33, 0.16);
+  --color-hairline-dark: rgba(244, 241, 234, 0.20);
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  background-color: #F4F1EA;
+  color: #192A21;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #F4F1EA;
+  color: #192A21;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(181, 148, 91, 0.25);
+  color: #192A21;
+}
+
+@keyframes seal-sheen {
+  0%, 100% {
+    transform: translateX(-130%) rotate(25deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.42;
+  }
+  50% {
+    transform: translateX(150%) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+.animate-seal-sheen {
+  animation: seal-sheen 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-seal-sheen {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Overlapping Arch Trellis — for Linen (#F4F1EA) sections */
+.bg-arch-trellis-light {
+  background-image: url("data:image/svg+xml,%3Csvg width='72' height='96' viewBox='0 0 72 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23192A21' stroke-width='0.75'%3E%3Cpath d='M0 96V36a36 36 0 0 1 72 0v60'/%3E%3Cpath d='M-36 96V36a36 36 0 0 1 72 0v60'/%3E%3Cpath d='M36 96V36a36 36 0 0 1 72 0v60'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 96px;
+}
+
+/* Overlapping Arch Trellis — for Deep Palm Green (#192A21) sections */
+.bg-arch-trellis-dark {
+  background-image: url("data:image/svg+xml,%3Csvg width='72' height='96' viewBox='0 0 72 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23B5945B' stroke-width='0.75'%3E%3Cpath d='M0 96V36a36 36 0 0 1 72 0v60'/%3E%3Cpath d='M-36 96V36a36 36 0 0 1 72 0v60'/%3E%3Cpath d='M36 96V36a36 36 0 0 1 72 0v60'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 96px;
+}
+
+/* Edge-only radial fade so the pattern never crowds center text */
+.mask-radial-edges {
+  -webkit-mask-image: radial-gradient(ellipse 65% 60% at 50% 50%, transparent 25%, black 100%);
+  mask-image: radial-gradient(ellipse 65% 60% at 50% 50%, transparent 25%, black 100%);
+}
+
+/* Soft center-fade for dark band */
+.mask-radial-soft {
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, black 20%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, black 20%, transparent 100%);
 }
