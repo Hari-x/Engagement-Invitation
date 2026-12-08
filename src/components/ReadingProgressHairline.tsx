@@ -20,7 +20,7 @@ export function ReadingProgressHairline() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 z-50 h-[2px] bg-kasavu origin-left pointer-events-none"
+      className="fixed top-0 left-0 right-0 z-50 hidden md:block h-[2px] bg-kasavu origin-left pointer-events-none"
     />
   );
 }

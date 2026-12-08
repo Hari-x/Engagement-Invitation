@@ -141,22 +141,22 @@ export function CountdownSection() {
                   `}
                 >
                   <div className="h-14 sm:h-20 flex items-center justify-center overflow-hidden">
-                    <AnimatePresence mode="popLayout" initial={false}>
+                    <AnimatePresence mode="wait" initial={false}>
                       <motion.span
                         key={unit.value}
                         initial={
                           shouldReduceMotion
                             ? { opacity: 1 }
-                            : { y: 14, opacity: 0 }
+                            : { y: 10, opacity: 0 }
                         }
                         animate={{ y: 0, opacity: 1 }}
                         exit={
                           shouldReduceMotion
                             ? { opacity: 0 }
-                            : { y: -14, opacity: 0 }
+                            : { y: -10, opacity: 0 }
                         }
                         transition={{
-                          duration: shouldReduceMotion ? 0 : 0.45,
+                          duration: shouldReduceMotion ? 0 : 0.25,
                           ease: [0.22, 1, 0.36, 1],
                         }}
                         className="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal text-linen tabular-nums tracking-[-0.02em]"

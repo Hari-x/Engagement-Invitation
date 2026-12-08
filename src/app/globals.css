@@ -83,14 +83,15 @@ body {
   background-size: 72px 96px;
 }
 
-/* Edge-only radial fade so the pattern never crowds center text */
-.mask-radial-edges {
-  -webkit-mask-image: radial-gradient(ellipse 65% 60% at 50% 50%, transparent 25%, black 100%);
-  mask-image: radial-gradient(ellipse 65% 60% at 50% 50%, transparent 25%, black 100%);
-}
+/* Edge-only radial fade so the pattern never crowds center text (desktop only to avoid mobile GPU mask pass) */
+@media (min-width: 768px) {
+  .mask-radial-edges {
+    -webkit-mask-image: radial-gradient(ellipse 65% 60% at 50% 50%, transparent 25%, black 100%);
+    mask-image: radial-gradient(ellipse 65% 60% at 50% 50%, transparent 25%, black 100%);
+  }
 
-/* Soft center-fade for dark band */
-.mask-radial-soft {
-  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, black 20%, transparent 100%);
-  mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, black 20%, transparent 100%);
+  .mask-radial-soft {
+    -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, black 20%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, black 20%, transparent 100%);
+  }
 }

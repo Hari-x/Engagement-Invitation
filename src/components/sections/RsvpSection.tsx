@@ -229,7 +229,7 @@ export function RsvpSection() {
       {/* Layered Envelope & Postcard Composition */}
       <div className="relative max-w-2xl mx-auto">
         {/* Background Layer: The Linen Postal Envelope */}
-        <div className="relative w-full bg-[#EAE4D5] shadow-[0_24px_60px_rgba(0,0,0,0.35)] pt-20 pb-2 sm:pt-24 sm:pb-3">
+        <div className="relative w-full bg-[#EAE4D5] shadow-md md:shadow-[0_24px_60px_rgba(0,0,0,0.35)] pt-20 pb-2 sm:pt-24 sm:pb-3">
           {/* Envelope Flap & Side-Fold Crease Lines */}
           <svg
             viewBox="0 0 600 260"
@@ -299,7 +299,7 @@ export function RsvpSection() {
               duration: shouldReduceMotion ? 0.2 : 0.85,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="relative z-10 w-[94%] sm:w-[90%] mx-auto -mb-10 sm:-mb-12 bg-[#F4F1EA] text-[#192A21] shadow-[0_14px_35px_rgba(0,0,0,0.22)]"
+            className="relative z-10 w-[94%] sm:w-[90%] mx-auto -mb-10 sm:-mb-12 bg-[#F4F1EA] text-[#192A21] shadow-sm md:shadow-[0_14px_35px_rgba(0,0,0,0.22)]"
           >
             {/* Inset 1px Kasavu gold border */}
             <div
