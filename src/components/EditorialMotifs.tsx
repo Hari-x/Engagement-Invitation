@@ -1,14 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
-import {
-  motion,
-  useAnimationFrame,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useVelocity,
-} from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 interface AnimatedHairlineProps {
   tone?: "light" | "dark";
@@ -83,32 +75,17 @@ export function PalmInkEtching({
 }
 
 /**
- * Circular SVG text stamp rotating slowly (24s/rev), accelerating on hover
- * and reacting smoothly to scroll velocity.
+ * Circular SVG text stamp rotating slowly (24s/rev) on the CSS compositor thread
+ * for zero-JS-overhead 60fps performance on mobile and desktop.
  */
 export function RotatingStamp({ className = "" }: { className?: string }) {
   const shouldReduceMotion = useReducedMotion();
-  const [isHovered, setIsHovered] = useState(false);
-  const rotation = useMotionValue(0);
-  const { scrollY } = useScroll();
-  const scrollVelocity = useVelocity(scrollY);
-  const speedMultiplier = useRef(1);
-
-  useAnimationFrame((_, delta) => {
-    if (shouldReduceMotion) return;
-    const targetMult = isHovered ? 2.8 : 1;
-    speedMultiplier.current += (targetMult - speedMultiplier.current) * 0.08;
-    const baseDegPerSec = 15 * speedMultiplier.current; // 360 / 24s = 15 deg/s
-    const velocityBoost = Math.min(Math.abs(scrollVelocity.get()) * 0.035, 90);
-    rotation.set(rotation.get() + ((baseDegPerSec + velocityBoost) * delta) / 1000);
-  });
 
   return (
-    <motion.div
-      style={shouldReduceMotion ? undefined : { rotate: rotation }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className={`pointer-events-auto select-none cursor-default ${className}`}
+    <div
+      className={`pointer-events-none select-none ${
+        shouldReduceMotion ? "" : "animate-[spin_24s_linear_infinite]"
+      } ${className}`}
       aria-hidden="true"
     >
       <svg viewBox="0 0 120 120" className="w-full h-full text-palm">
@@ -149,7 +126,7 @@ export function RotatingStamp({ className = "" }: { className?: string }) {
         </text>
         <circle cx="60" cy="60" r="2.2" fill="#B5945B" />
       </svg>
-    </motion.div>
+    </div>
   );
 }
 

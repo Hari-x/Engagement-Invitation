@@ -1,25 +1,18 @@
 /**
- * Non-interactive fixed SVG fractal-noise paper grain overlay.
- * Gives the #F4F1EA linen surface a tactile letterpress texture.
+ * Lightweight, GPU-cached 128x128 noise tile overlay.
+ * Avoids live full-viewport feTurbulence filters and mix-blend-mode
+ * that cause scroll lag on mobile GPUs.
  */
 export function PaperTextureOverlay() {
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-50 opacity-[0.04] mix-blend-multiply"
+      className="pointer-events-none fixed inset-0 z-50 opacity-[0.035]"
+      style={{
+        backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")`,
+        backgroundRepeat: "repeat",
+        backgroundSize: "128px 128px",
+      }}
       aria-hidden="true"
-    >
-      <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
-        <filter id="letterpress-grain">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.85"
-            numOctaves="3"
-            stitchTiles="stitch"
-          />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#letterpress-grain)" />
-      </svg>
-    </div>
+    />
   );
 }

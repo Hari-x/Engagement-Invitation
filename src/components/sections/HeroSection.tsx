@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useReducedMotion,
@@ -17,6 +17,15 @@ import {
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -24,6 +33,7 @@ export function HeroSection() {
   });
 
   const photoY = useTransform(scrollYProgress, [0, 1], [-18, 18]);
+  const enableDesktopMotion = isDesktop && !shouldReduceMotion;
 
   return (
     <section
@@ -120,8 +130,8 @@ export function HeroSection() {
               photo={HERO_PHOTO}
               priority
               kasavuFrame
-              kenBurns
-              parallaxY={shouldReduceMotion ? undefined : photoY}
+              kenBurns={enableDesktopMotion}
+              parallaxY={enableDesktopMotion ? photoY : undefined}
               aspectClassName="aspect-[4/5]"
             />
 

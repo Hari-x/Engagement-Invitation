@@ -9,8 +9,9 @@ interface SmoothScrollProviderProps {
 }
 
 /**
- * Provides gentle, inertia-based smooth scrolling via Lenis.
- * Automatically disabled when the user prefers reduced motion.
+ * Provides gentle, inertia-based smooth scrolling via Lenis on desktop
+ * fine-pointer devices. Mobile/touch devices use native momentum scrolling
+ * for optimal 60/120fps responsiveness.
  */
 export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   const shouldReduceMotion = useReducedMotion();
@@ -18,11 +19,16 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   useEffect(() => {
     if (shouldReduceMotion) return;
 
+    const isDesktopFinePointer =
+      window.matchMedia("(pointer: fine)").matches &&
+      window.innerWidth >= 1024;
+
+    if (!isDesktopFinePointer) return;
+
     const lenis = new Lenis({
       lerp: 0.08,
       smoothWheel: true,
       wheelMultiplier: 0.95,
-      touchMultiplier: 1.2,
     });
 
     let rafId = 0;

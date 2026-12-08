@@ -59,7 +59,7 @@ export function CountdownSection() {
   }, []);
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (shouldReduceMotion) return;
+    if (shouldReduceMotion || window.innerWidth < 768) return;
     const rect = e.currentTarget.getBoundingClientRect();
     setSpotlight({
       x: e.clientX - rect.left,
