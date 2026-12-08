@@ -131,7 +131,7 @@ export function HeroSection() {
               priority
               kasavuFrame
               kenBurns={enableDesktopMotion}
-              parallaxY={enableDesktopMotion ? photoY : undefined}
+              parallaxY={shouldReduceMotion ? undefined : photoY}
               aspectClassName="aspect-[4/5]"
             />
 

@@ -40,12 +40,16 @@ export function CouplePhotosSection() {
     offset: ["start end", "end start"],
   });
 
-  // Differential parallax ranges for desktop (>= 768px)
-  const yPhoto1 = useTransform(scrollYProgress, [0, 1], [-15, 15]);
-  const yPhoto2 = useTransform(scrollYProgress, [0, 1], [25, -25]);
+  // Differential parallax ranges (enabled across desktop and responsive viewports)
+  const yPhoto1 = useTransform(scrollYProgress, [0, 1], [-14, 14]);
+  const yPhoto2 = useTransform(
+    scrollYProgress,
+    [0, 1],
+    isDesktop ? [25, -25] : [14, -14]
+  );
   const yPhoto3 = useTransform(scrollYProgress, [0, 1], [-10, 10]);
   const parallaxValues = [yPhoto1, yPhoto2, yPhoto3];
-  const enableParallax = isDesktop && !shouldReduceMotion;
+  const enableParallax = !shouldReduceMotion;
 
   const handlePrev = useCallback(() => {
     setActiveIndex((prev) =>

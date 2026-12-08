@@ -623,7 +623,7 @@ export function RsvpSection() {
                                   Submitting...
                                 </>
                               ) : (
-                                "Confirm RSVP"
+                                "Submit"
                               )}
                             </button>
                           </div>
