@@ -121,7 +121,7 @@ export function RotatingStamp({ className = "" }: { className?: string }) {
           letterSpacing="2.2"
         >
           <textPath href="#engagement-stamp-path" startOffset="0%">
-            ANANTHANUNNI &amp; GAYATHRI • 17.02.2027 •
+            ANANTHANUNNI &amp; GAYATHRI • 07.02.2027 •
           </textPath>
         </text>
         {/* Delicate center sprig */}

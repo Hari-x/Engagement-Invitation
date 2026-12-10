@@ -28,7 +28,7 @@ const lora = Lora({
 export const metadata: Metadata = {
   title: "Ananthanunni & Gayathri | Engagement Invitation",
   description:
-    "With joyous hearts, Ananthanunni & Gayathri invite you to celebrate their engagement on 17 February 2027 at Le Grand Convention Centre, Njeezhoor, Kerala.",
+    "With joyous hearts, Ananthanunni & Gayathri invite you to celebrate their engagement on 7 February 2027 at Le Grand Convention Centre, Njeezhoor, Kerala.",
   keywords: [
     "Ananthanunni",
     "Gayathri",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Ananthanunni & Gayathri | Engagement Invitation",
     description:
-      "Celebrate the engagement of Ananthanunni & Gayathri on 17 February 2027 in Njeezhoor, Kerala.",
+      "Celebrate the engagement of Ananthanunni & Gayathri on 7 February 2027 in Njeezhoor, Kerala.",
     type: "website",
     locale: "en_IN",
   },

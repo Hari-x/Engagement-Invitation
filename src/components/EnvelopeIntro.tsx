@@ -178,7 +178,7 @@ export function EnvelopeIntro({ onComplete }: EnvelopeIntroProps) {
             </div>
 
             <p className="relative z-10 font-sans text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.16em] text-[#8C7042]">
-              17 February 2027 · Njeezhoor, Kerala
+              7 February 2027 · Njeezhoor, Kerala
             </p>
           </motion.div>
 

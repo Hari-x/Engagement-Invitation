@@ -9,6 +9,7 @@ import { HeroSection } from "./sections/HeroSection";
 import { CountdownSection } from "./sections/CountdownSection";
 import { CouplePhotosSection } from "./sections/CouplePhotosSection";
 import { EventDetailsSection } from "./sections/EventDetailsSection";
+import { DressCodeSection } from "./sections/DressCodeSection";
 import { RsvpSection } from "./sections/RsvpSection";
 import { ClosingSection } from "./sections/ClosingSection";
 
@@ -40,6 +41,7 @@ export function InvitationExperience() {
           <CountdownSection />
           <CouplePhotosSection />
           <EventDetailsSection />
+          <DressCodeSection />
           <div className="relative bg-[#112418] text-[#F4F1EA] overflow-hidden">
             {/* Top Kasavu-inspired double hairline transition */}
             <div className="w-full pointer-events-none" aria-hidden="true">

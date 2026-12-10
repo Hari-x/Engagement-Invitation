@@ -109,7 +109,7 @@ function PostmarkStamp({ className = "" }: { className?: string }) {
             startOffset="50%"
             textAnchor="middle"
           >
-            17 FEB 2027
+            07 FEB 2027
           </textPath>
         </text>
       </g>
@@ -347,7 +347,7 @@ export function RsvpSection() {
                     </p>
                     <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#3E4F45]">
                       {submittedResponse === "YES"
-                        ? "Response Confirmed · 17 February 2027"
+                        ? "Response Confirmed · 7 February 2027"
                         : "Response Recorded"}
                     </p>
                   </motion.div>

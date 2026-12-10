@@ -12,13 +12,13 @@ export const EVENT_CONFIG = {
   bride: "Gayathri",
   coupleNames: "Ananthanunni & Gayathri",
   eventTitle: "Engagement Ceremony",
-  dateDisplay: "17 February 2027",
+  dateDisplay: "7 February 2027",
   timeRangeDisplay: "11:00 AM – 12:00 PM",
   startTimeDisplay: "11:00 AM",
   /**
-   * ISO 8601 timestamp in Asia/Kolkata (+05:30) for 17 February 2027, 11:00 AM IST.
+   * ISO 8601 timestamp in Asia/Kolkata (+05:30) for 7 February 2027, 11:00 AM IST.
    */
-  targetIsoDate: "2027-02-17T11:00:00+05:30",
+  targetIsoDate: "2027-02-07T11:00:00+05:30",
   timeZone: "Asia/Kolkata",
   venue: {
     name: "Le Grand Convention Centre",
