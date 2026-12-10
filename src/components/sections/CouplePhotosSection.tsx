@@ -16,9 +16,9 @@ import { AnimatedHairline, LotusSectionDivider } from "../EditorialMotifs";
 import { RevealSection } from "../RevealSection";
 
 const COLLAGE_LAYOUT = [
-  { aspect: "aspect-[3/4]", offset: "", caption: "01 / THE BEGINNING" },
-  { aspect: "aspect-[4/5]", offset: "lg:mt-16", caption: "02 / TOGETHER" },
-  { aspect: "aspect-square", offset: "lg:mt-6", caption: "03 / FOREVER" },
+  { aspect: "aspect-[4/5]", offset: "", caption: "01 / THE BEGINNING" },
+  { aspect: "aspect-[3/4]", offset: "md:mt-6 lg:mt-8", caption: "02 / TOGETHER" },
+  { aspect: "aspect-square", offset: "md:mt-16 lg:mt-20", caption: "03 / FOREVER" },
 ] as const;
 
 export function CouplePhotosSection() {
@@ -40,12 +40,12 @@ export function CouplePhotosSection() {
     offset: ["start end", "end start"],
   });
 
-  // Differential parallax ranges (enabled across desktop and responsive viewports)
-  const yPhoto1 = useTransform(scrollYProgress, [0, 1], [-14, 14]);
+  // Differential scroll-linked parallax across all three frames
+  const yPhoto1 = useTransform(scrollYProgress, [0, 1], [-15, 15]);
   const yPhoto2 = useTransform(
     scrollYProgress,
     [0, 1],
-    isDesktop ? [25, -25] : [14, -14]
+    isDesktop ? [20, -20] : [12, -12]
   );
   const yPhoto3 = useTransform(scrollYProgress, [0, 1], [-10, 10]);
   const parallaxValues = [yPhoto1, yPhoto2, yPhoto3];
@@ -91,19 +91,25 @@ export function CouplePhotosSection() {
       : null;
 
   return (
-    <RevealSection className="bg-linen pt-20 pb-8 sm:pt-28 sm:pb-12 px-5 sm:px-8">
-      <div className="max-w-6xl mx-auto">
+    <RevealSection className="relative overflow-hidden bg-[#F4F1EA] pt-20 pb-8 sm:pt-28 sm:pb-12 px-6">
+      {/* Subtle arch trellis pattern (opacity 0.03 on Linen) */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-arch-trellis-light mask-radial-edges opacity-[0.03]"
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-end mb-10">
           <div className="md:col-span-7">
-            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-kasavu mb-3">
+            <p className="font-sans text-[10px] font-medium uppercase tracking-[0.22em] text-[#8C7042] mb-2.5">
               Editorial Portraits
             </p>
-            <h2 className="font-serif text-4xl sm:text-5xl text-palm font-medium tracking-[-0.02em] leading-[1.05]">
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#192A21] font-medium tracking-[-0.02em] leading-[1.08]">
               Two Lives, One Promise
             </h2>
           </div>
-          <div className="md:col-span-5">
-            <p className="text-sm sm:text-base text-palm-muted font-normal leading-relaxed">
+          <div className="md:col-span-5 md:text-right">
+            <p className="font-sans text-xs text-[#3E4F45]/80 font-normal leading-relaxed">
               A quiet collection of moments leading us to Njeezhoor, Kerala.
             </p>
           </div>
@@ -113,11 +119,10 @@ export function CouplePhotosSection() {
 
         <div
           ref={gridRef}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 items-start"
+          className="grid grid-cols-1 md:grid-cols-3 gap-10 sm:gap-12 items-start"
         >
           {COUPLE_GALLERY_PHOTOS.map((photo, index) => {
             const spec = COLLAGE_LAYOUT[index] ?? COLLAGE_LAYOUT[0];
-            const isCenter = index === 1;
 
             return (
               <motion.div
@@ -132,7 +137,7 @@ export function CouplePhotosSection() {
                 <CouplePhotoFrame
                   photo={photo}
                   captionLabel={spec.caption}
-                  cropMarks={isCenter}
+                  cropMarks
                   layoutId={
                     shouldReduceMotion ? undefined : `gallery-photo-${photo.id}`
                   }
@@ -157,7 +162,7 @@ export function CouplePhotosSection() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             onClick={() => setActiveIndex(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-palm/95 backdrop-blur-sm p-4 sm:p-10"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#112418]/95 backdrop-blur-sm p-4 sm:p-10"
             role="dialog"
             aria-modal="true"
             aria-label={activePhoto.alt}
@@ -180,7 +185,7 @@ export function CouplePhotosSection() {
                 handlePrev();
               }}
               aria-label="Previous photo"
-              className="fixed left-3 sm:left-8 top-1/2 -translate-y-1/2 z-20 p-2.5 border border-hairline-dark bg-palm/60 text-linen/85 hover:text-linen hover:border-linen/50 transition-colors cursor-pointer"
+              className="fixed left-3 sm:left-8 top-1/2 -translate-y-1/2 z-20 p-2.5 border border-hairline-dark bg-[#112418]/60 text-linen/85 hover:text-linen hover:border-linen/50 transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -193,7 +198,7 @@ export function CouplePhotosSection() {
                 handleNext();
               }}
               aria-label="Next photo"
-              className="fixed right-3 sm:right-8 top-1/2 -translate-y-1/2 z-20 p-2.5 border border-hairline-dark bg-palm/60 text-linen/85 hover:text-linen hover:border-linen/50 transition-colors cursor-pointer"
+              className="fixed right-3 sm:right-8 top-1/2 -translate-y-1/2 z-20 p-2.5 border border-hairline-dark bg-[#112418]/60 text-linen/85 hover:text-linen hover:border-linen/50 transition-colors cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -210,7 +215,7 @@ export function CouplePhotosSection() {
                     : `gallery-photo-${activePhoto.id}`
                 }
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="relative w-full max-h-[75vh] aspect-[4/5] border border-kasavu/50 bg-palm overflow-hidden"
+                className="relative w-full max-h-[75vh] aspect-[4/5] border border-[#B5945B]/50 bg-[#112418] overflow-hidden"
               >
                 {activePhoto.src && (
                   <Image
@@ -223,7 +228,7 @@ export function CouplePhotosSection() {
                 )}
               </motion.div>
 
-              <p className="mt-4 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-linen/80">
+              <p className="mt-4 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#F4F1EA]/80">
                 {activeMeta.caption}
               </p>
             </div>

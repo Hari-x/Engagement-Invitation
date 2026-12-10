@@ -40,7 +40,7 @@ export function InvitationExperience() {
           <CountdownSection />
           <CouplePhotosSection />
           <EventDetailsSection />
-          <div className="relative bg-[#192A21] text-[#F4F1EA] overflow-hidden">
+          <div className="relative bg-[#112418] text-[#F4F1EA] overflow-hidden">
             {/* Top Kasavu-inspired double hairline transition */}
             <div className="w-full pointer-events-none" aria-hidden="true">
               <div className="h-px w-full bg-[#B5945B]/40" />
@@ -49,7 +49,7 @@ export function InvitationExperience() {
 
             {/* Subtle arch trellis background pattern */}
             <div
-              className="absolute inset-0 pointer-events-none z-0 bg-arch-trellis-dark opacity-[0.09] mask-radial-edges"
+              className="absolute inset-0 pointer-events-none z-0 bg-arch-trellis-dark opacity-[0.05] mask-radial-soft"
               aria-hidden="true"
             />
 

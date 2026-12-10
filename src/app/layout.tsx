@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Cormorant_Garamond, Lora, Manrope } from "next/font/google";
 import { PaperTextureOverlay } from "@/components/PaperTextureOverlay";
 import "./globals.css";
 
@@ -15,6 +15,13 @@ const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const lora = Lora({
+  variable: "--font-lora",
+  subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -53,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${manrope.variable} h-full`}
+      className={`${cormorant.variable} ${manrope.variable} ${lora.variable} h-full`}
     >
       <body className="min-h-full bg-linen text-palm font-sans antialiased">
         <PaperTextureOverlay />

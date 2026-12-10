@@ -229,7 +229,7 @@ export function RsvpSection() {
       {/* Layered Envelope & Postcard Composition */}
       <div className="relative max-w-2xl mx-auto">
         {/* Background Layer: The Linen Postal Envelope */}
-        <div className="relative w-full bg-[#EAE4D5] shadow-md md:shadow-[0_24px_60px_rgba(0,0,0,0.35)] pt-20 pb-2 sm:pt-24 sm:pb-3">
+        <div className="relative w-full bg-[#EAE4D5] shadow-md md:shadow-[0_24px_60px_rgba(0,0,0,0.35)] pt-10 pb-2 sm:pt-12 sm:pb-3">
           {/* Envelope Flap & Side-Fold Crease Lines */}
           <svg
             viewBox="0 0 600 260"
@@ -270,23 +270,6 @@ export function RsvpSection() {
               strokeWidth="1"
             />
           </svg>
-
-          {/* Brass Nameplate Plaque */}
-          <div className="absolute top-5 left-1/2 -translate-x-1/2 z-10">
-            <div className="inline-flex items-center gap-3 bg-gradient-to-b from-[#D5B982] via-[#B89862] to-[#997942] border border-[#7E6130]/50 shadow-sm rounded-[2px] px-5 py-1.5">
-              <span
-                className="w-1.5 h-1.5 rounded-full bg-[#192A21]/45 border border-[#F4F1EA]/40"
-                aria-hidden="true"
-              />
-              <span className="font-sans text-[10px] tracking-[0.22em] font-semibold uppercase text-[#192A21] whitespace-nowrap">
-                R.S.V.P. Post
-              </span>
-              <span
-                className="w-1.5 h-1.5 rounded-full bg-[#192A21]/45 border border-[#F4F1EA]/40"
-                aria-hidden="true"
-              />
-            </div>
-          </div>
 
           {/* Foreground Layer: The Letterpress RSVP Postcard */}
           <motion.div

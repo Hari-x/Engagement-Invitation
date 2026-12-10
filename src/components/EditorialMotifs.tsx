@@ -76,7 +76,7 @@ export function PalmInkEtching({
 
 /**
  * Circular SVG text stamp rotating slowly (24s/rev) on the CSS compositor thread
- * for zero-JS-overhead 60fps performance on mobile and desktop.
+ * with a delicate center botanical sprig.
  */
 export function RotatingStamp({ className = "" }: { className?: string }) {
   const shouldReduceMotion = useReducedMotion();
@@ -88,7 +88,7 @@ export function RotatingStamp({ className = "" }: { className?: string }) {
       } ${className}`}
       aria-hidden="true"
     >
-      <svg viewBox="0 0 120 120" className="w-full h-full text-palm">
+      <svg viewBox="0 0 120 120" className="w-full h-full text-[#192A21]">
         <defs>
           <path
             id="engagement-stamp-path"
@@ -100,31 +100,45 @@ export function RotatingStamp({ className = "" }: { className?: string }) {
           cy="60"
           r="54"
           fill="#F4F1EA"
-          fillOpacity="0.92"
+          fillOpacity="0.94"
           stroke="#B5945B"
           strokeWidth="0.9"
-          strokeOpacity="0.6"
+          strokeOpacity="0.45"
         />
         <circle
           cx="60"
           cy="60"
           r="28"
           fill="none"
-          stroke="currentColor"
-          strokeWidth="0.6"
-          strokeOpacity="0.25"
+          stroke="#B5945B"
+          strokeWidth="0.7"
+          strokeOpacity="0.35"
         />
         <text
           fill="currentColor"
-          fontSize="7.4"
+          fontSize="6.9"
           fontWeight="500"
-          letterSpacing="2.3"
+          letterSpacing="2.2"
         >
           <textPath href="#engagement-stamp-path" startOffset="0%">
-            • ANANTHANUNNI &amp; GAYATHRI • ENGAGEMENT
+            ANANTHANUNNI &amp; GAYATHRI • 17.02.2027 •
           </textPath>
         </text>
-        <circle cx="60" cy="60" r="2.2" fill="#B5945B" />
+        {/* Delicate center sprig */}
+        <path
+          d="M52 67C57 62 61 58 67 52"
+          stroke="#B5945B"
+          strokeOpacity="0.65"
+          strokeWidth="1.1"
+          strokeLinecap="round"
+        />
+        <path
+          d="M57 62C55 57 57 54 61 54C61 58 59 60 57 62Z"
+          stroke="#B5945B"
+          strokeOpacity="0.65"
+          strokeWidth="0.95"
+        />
+        <circle cx="67.5" cy="51.5" r="1.4" fill="#B5945B" fillOpacity="0.7" />
       </svg>
     </div>
   );

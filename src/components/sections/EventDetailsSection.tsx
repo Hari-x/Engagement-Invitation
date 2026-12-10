@@ -2,110 +2,106 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { EVENT_CONFIG } from "@/config/invitation";
-import {
-  AnimatedHairline,
-  NilavilakkuIcon,
-  VenueArchIcon,
-} from "../EditorialMotifs";
+import { getGoogleCalendarUrl } from "@/lib/calendar";
+import { NilavilakkuIcon, VenueArchIcon } from "../EditorialMotifs";
 import { RevealSection } from "../RevealSection";
-
-function downloadEngagementIcs() {
-  const icsContent = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Ananthanunni & Gayathri//Engagement Invitation//EN",
-    "CALSCALE:GREGORIAN",
-    "BEGIN:VEVENT",
-    "UID:engagement-ananthanunni-gayathri-20270217@invitation",
-    "DTSTAMP:20261208T000000Z",
-    "DTSTART:20270217T053000Z",
-    "DTEND:20270217T063000Z",
-    "SUMMARY:Ananthanunni & Gayathri — Engagement",
-    "DESCRIPTION:Together with joy, we invite you to celebrate our engagement.",
-    "LOCATION:Le Grand Convention Centre, Njeezhoor, Kerala",
-    "END:VEVENT",
-    "END:VCALENDAR",
-  ].join("\r\n");
-
-  const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "ananthanunni-gayathri-engagement.ics";
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
-}
 
 export function EventDetailsSection() {
   return (
     <RevealSection
       id="event-details"
-      className="relative overflow-hidden bg-linen py-12 sm:py-20 px-5 sm:px-8"
+      className="relative overflow-hidden bg-[#F4F1EA] py-16 sm:py-24 px-6"
     >
+      {/* Subtle arch trellis pattern (opacity 0.03 on Linen) */}
       <div
-        className="pointer-events-none absolute inset-0 bg-arch-trellis-light mask-radial-edges opacity-[0.04]"
+        className="pointer-events-none absolute inset-0 bg-arch-trellis-light mask-radial-edges opacity-[0.03]"
         aria-hidden="true"
       />
-      <div className="relative z-10 max-w-5xl mx-auto">
-        <div className="mb-8 flex items-baseline justify-between">
-          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-kasavu">
+
+      <div className="relative z-10 max-w-4xl mx-auto">
+        {/* Centered Lotus Ornament + When & Where Heading */}
+        <div className="text-center flex flex-col items-center mb-12">
+          <svg
+            viewBox="0 0 36 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-9 h-6 text-[#B5945B] mb-3"
+            aria-hidden="true"
+          >
+            <path
+              d="M18 3C21 8.5 21 14 18 20C15 14 15 8.5 18 3Z"
+              stroke="currentColor"
+              strokeWidth="1.1"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M18 20C11.5 17 8 11.5 9 6.5C13 8.5 15.5 13 18 20Z"
+              stroke="currentColor"
+              strokeWidth="1"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M18 20C24.5 17 28 11.5 27 6.5C23 8.5 20.5 13 18 20Z"
+              stroke="currentColor"
+              strokeWidth="1"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <p className="font-sans text-[10px] font-medium uppercase tracking-[0.22em] text-[#8C7042] mb-2">
             The Celebration
           </p>
-          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-palm-muted">
+          <h2 className="font-serif text-3xl md:text-4xl text-[#192A21] font-medium tracking-[-0.02em]">
             When &amp; Where
-          </p>
+          </h2>
         </div>
 
-        <AnimatedHairline />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 border-b border-hairline-light">
-          {/* Left Column: 01 / THE CEREMONY */}
-          <div className="py-10 sm:py-14 md:pr-12 border-b md:border-b-0 md:border-r border-hairline-light flex flex-col justify-between">
+        {/* Two Matching Stationed Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Left Card: 01 / THE CEREMONY */}
+          <div className="bg-[#F4F1EA]/50 border border-[#B5945B]/25 p-8 flex flex-col justify-between">
             <div>
-              <NilavilakkuIcon className="w-7 h-7 text-kasavu mb-5" />
-              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-palm-muted mb-4">
+              <NilavilakkuIcon className="w-7 h-7 text-[#B5945B] mb-5" />
+              <p className="font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-[#8C7042] mb-3">
                 01 / The Ceremony
               </p>
-              <h3 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] text-palm font-medium tracking-[-0.02em] leading-[1.08]">
+              <h3 className="font-serif text-3xl sm:text-4xl text-[#192A21] font-medium tracking-[-0.02em] leading-[1.08]">
                 {EVENT_CONFIG.dateDisplay}
               </h3>
-              <p className="mt-3 font-serif italic text-2xl sm:text-3xl text-palm-muted">
-                {EVENT_CONFIG.timeRangeDisplay}
+              <p className="mt-2.5 font-serif italic text-xl sm:text-2xl text-[#3E4F45]">
+                {EVENT_CONFIG.timeRangeDisplay} IST
               </p>
+            </div>
 
-              <button
-                type="button"
-                onClick={downloadEngagementIcs}
+            <div className="mt-8">
+              <a
+                href={getGoogleCalendarUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="
-                  mt-5 inline-block pb-0.5 border-b border-palm/40 hover:border-palm
-                  font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-palm
-                  transition-colors duration-200 cursor-pointer
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kasavu
+                  inline-flex items-center px-4 py-2.5
+                  border border-[#B5945B]/45 hover:border-[#B5945B] hover:bg-[#B5945B]/10
+                  font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#192A21]
+                  transition-colors duration-200
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B5945B]
                 "
               >
                 + Add to Calendar
-              </button>
+              </a>
             </div>
-
-            <p className="mt-8 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-palm-muted">
-              {EVENT_CONFIG.eventTitle} · Indian Standard Time (IST)
-            </p>
           </div>
 
-          {/* Right Column: 02 / THE VENUE */}
-          <div className="py-10 sm:py-14 md:pl-12 flex flex-col justify-between">
+          {/* Right Card: 02 / THE VENUE */}
+          <div className="bg-[#F4F1EA]/50 border border-[#B5945B]/25 p-8 flex flex-col justify-between">
             <div>
-              <VenueArchIcon className="w-7 h-7 text-kasavu mb-5" />
-              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-palm-muted mb-4">
+              <VenueArchIcon className="w-7 h-7 text-[#B5945B] mb-5" />
+              <p className="font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-[#8C7042] mb-3">
                 02 / The Venue
               </p>
-              <h3 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] text-palm font-medium tracking-[-0.02em] leading-[1.08]">
+              <h3 className="font-serif text-3xl sm:text-4xl text-[#192A21] font-medium tracking-[-0.02em] leading-[1.08]">
                 {EVENT_CONFIG.venue.name}
               </h3>
-              <p className="mt-4 text-sm sm:text-base text-palm-muted font-normal leading-relaxed">
-                {EVENT_CONFIG.venue.name}, {EVENT_CONFIG.venue.locality}
+              <p className="mt-3 text-sm text-[#3E4F45] font-normal leading-relaxed">
+                Njeezhoor, Kottayam, Kerala, India
               </p>
             </div>
 
@@ -115,11 +111,11 @@ export function EventDetailsSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="
-                  group inline-flex items-center gap-2.5 px-6 py-3.5
-                  bg-palm text-linen hover:bg-[#2A4034]
-                  font-sans text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em]
+                  group inline-flex items-center gap-2.5 px-5 py-3
+                  bg-[#192A21] text-[#F4F1EA] hover:bg-[#2A4034]
+                  font-sans text-[11px] font-medium uppercase tracking-[0.18em]
                   transition-colors duration-300
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kasavu
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B5945B]
                 "
               >
                 <span>View Location on Maps</span>

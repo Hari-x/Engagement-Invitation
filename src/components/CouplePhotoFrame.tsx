@@ -10,6 +10,7 @@ interface CouplePhotoFrameProps {
   priority?: boolean;
   aspectClassName?: string;
   captionLabel?: string;
+  variant?: "classic" | "arch";
   kasavuFrame?: boolean;
   cropMarks?: boolean;
   kenBurns?: boolean;
@@ -20,15 +21,16 @@ interface CouplePhotoFrameProps {
 }
 
 /**
- * Editorial letterpress photo frame with sharp corners, 1px hairline border,
- * subtle hover zoom, optional scroll-linked vertical parallax, Ken Burns drift,
- * and optional click-to-expand lightbox trigger.
+ * Editorial letterpress photo frame supporting classic sharp frames and
+ * tall golden arch frames, with optional corner mount notches, parallax,
+ * Ken Burns drift, and lightbox click trigger.
  */
 export function CouplePhotoFrame({
   photo,
   priority = false,
   aspectClassName = "aspect-[4/5]",
   captionLabel,
+  variant = "classic",
   kasavuFrame = false,
   cropMarks = false,
   kenBurns = false,
@@ -39,13 +41,18 @@ export function CouplePhotoFrame({
 }: CouplePhotoFrameProps) {
   const shouldReduceMotion = useReducedMotion();
   const borderClass = kasavuFrame
-    ? "border border-kasavu/70"
+    ? "border border-[#B5945B]/40 shadow-[0_14px_38px_rgba(25,42,33,0.08)]"
     : "border border-hairline-light";
+
+  const shapeClass =
+    variant === "arch" ? "rounded-t-full rounded-b-sm" : "rounded-none";
+  const innerShapeClass =
+    variant === "arch" ? "rounded-t-full rounded-b-[2px]" : "rounded-none";
 
   const frameContent = (
     <motion.div
       layoutId={layoutId}
-      className={`relative w-full overflow-hidden bg-linen-deep/60 ${borderClass} ${aspectClassName}`}
+      className={`relative w-full overflow-hidden bg-linen-deep/60 ${shapeClass} ${borderClass} ${aspectClassName}`}
     >
       {photo.src ? (
         <motion.div
@@ -67,7 +74,7 @@ export function CouplePhotoFrame({
             alt={photo.alt}
             fill
             priority={priority}
-            sizes="(max-width: 768px) 92vw, (max-width: 1200px) 44vw, 480px"
+            sizes="(max-width: 768px) 92vw, (max-width: 1200px) 48vw, 540px"
             className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
         </motion.div>
@@ -81,6 +88,13 @@ export function CouplePhotoFrame({
           </p>
         </div>
       )}
+
+      {variant === "arch" && (
+        <div
+          className={`pointer-events-none absolute inset-2.5 ${innerShapeClass} border border-[#B5945B]/25`}
+          aria-hidden="true"
+        />
+      )}
     </motion.div>
   );
 
@@ -90,19 +104,19 @@ export function CouplePhotoFrame({
         <>
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -top-2 -left-2 w-2 h-2 border-t border-l border-kasavu"
+            className="pointer-events-none absolute -top-2 -left-2 w-2.5 h-2.5 border-t border-l border-[#B5945B]/45"
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -top-2 -right-2 w-2 h-2 border-t border-r border-kasavu"
+            className="pointer-events-none absolute -top-2 -right-2 w-2.5 h-2.5 border-t border-r border-[#B5945B]/45"
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-2 -left-2 w-2 h-2 border-b border-l border-kasavu"
+            className="pointer-events-none absolute -bottom-2 -left-2 w-2.5 h-2.5 border-b border-l border-[#B5945B]/45"
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-2 -right-2 w-2 h-2 border-b border-r border-kasavu"
+            className="pointer-events-none absolute -bottom-2 -right-2 w-2.5 h-2.5 border-b border-r border-[#B5945B]/45"
           />
         </>
       )}

@@ -3,10 +3,7 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { EVENT_CONFIG } from "@/config/invitation";
-import {
-  AnimatedHairline,
-  KasavuDoubleLine,
-} from "../EditorialMotifs";
+import { AnimatedHairline, KasavuDoubleLine } from "../EditorialMotifs";
 import { RevealSection } from "../RevealSection";
 
 interface TimeLeft {
@@ -82,7 +79,10 @@ export function CountdownSection() {
       ];
 
   return (
-    <RevealSection className="relative overflow-hidden bg-palm text-linen">
+    <RevealSection
+      id="countdown"
+      className="relative overflow-hidden bg-[#112418] text-[#F4F1EA]"
+    >
       <div
         onMouseMove={handleMouseMove}
         onMouseLeave={() => setSpotlight(null)}
@@ -90,9 +90,9 @@ export function CountdownSection() {
       >
         <KasavuDoubleLine />
 
-        {/* Subtle arch trellis pattern */}
+        {/* Subtle arch trellis pattern (opacity 0.05 on Deep Palm Green) */}
         <div
-          className="pointer-events-none absolute inset-0 bg-arch-trellis-dark mask-radial-soft opacity-[0.07]"
+          className="pointer-events-none absolute inset-0 bg-arch-trellis-dark mask-radial-soft opacity-[0.05]"
           aria-hidden="true"
         />
 
@@ -107,27 +107,27 @@ export function CountdownSection() {
           />
         )}
 
-        <div className="relative z-10 max-w-5xl mx-auto py-16 sm:py-24 px-5 sm:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-8">
-            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-kasavu">
-              Counting Down
+        <div className="relative z-10 max-w-5xl mx-auto py-16 sm:py-24 px-6">
+          <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-6">
+            <p className="font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-[#B5945B]">
+              Counting Down the Moments
             </p>
-            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-linen/70">
+            <p className="font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-[#F4F1EA]/60">
               {EVENT_CONFIG.dateDisplay} · {EVENT_CONFIG.startTimeDisplay} IST
             </p>
           </div>
 
-          <AnimatedHairline tone="dark" className="mb-10 sm:mb-12" />
+          <AnimatedHairline tone="dark" className="mb-12" />
 
           {timeLeft?.hasStarted ? (
             <div className="py-10 text-center">
-              <p className="font-serif text-3xl sm:text-5xl text-linen tracking-[-0.02em]">
+              <p className="font-serif text-3xl sm:text-5xl text-[#F4F1EA] tracking-[-0.02em]">
                 The celebration begins today!
               </p>
             </div>
           ) : (
             <div
-              className="grid grid-cols-2 sm:grid-cols-4 border-y border-hairline-dark"
+              className="grid grid-cols-2 sm:grid-cols-4 border-y border-[#B5945B]/20"
               aria-label="Countdown to engagement ceremony"
             >
               {units.map((unit, idx) => (
@@ -135,12 +135,12 @@ export function CountdownSection() {
                   key={unit.label}
                   className={`
                     py-8 sm:py-10 px-4 flex flex-col items-center justify-center text-center
-                    ${idx % 2 === 0 ? "border-r border-hairline-dark" : ""}
-                    ${idx < 2 ? "border-b sm:border-b-0 border-hairline-dark" : ""}
-                    ${idx < 3 ? "sm:border-r sm:border-hairline-dark" : ""}
+                    ${idx % 2 === 0 ? "border-r border-[#B5945B]/25" : ""}
+                    ${idx < 2 ? "border-b sm:border-b-0 border-[#B5945B]/25" : ""}
+                    ${idx < 3 ? "sm:border-r sm:border-[#B5945B]/25" : ""}
                   `}
                 >
-                  <div className="h-14 sm:h-20 flex items-center justify-center overflow-hidden">
+                  <div className="h-14 sm:h-16 flex items-center justify-center overflow-hidden">
                     <AnimatePresence mode="wait" initial={false}>
                       <motion.span
                         key={unit.value}
@@ -159,19 +159,23 @@ export function CountdownSection() {
                           duration: shouldReduceMotion ? 0 : 0.25,
                           ease: [0.22, 1, 0.36, 1],
                         }}
-                        className="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal text-linen tabular-nums tracking-[-0.02em]"
+                        className="font-lora text-4xl sm:text-5xl lg:text-6xl font-normal text-[#F4F1EA] tabular-nums tracking-[-0.02em]"
                       >
                         {unit.value}
                       </motion.span>
                     </AnimatePresence>
                   </div>
-                  <span className="mt-3 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-linen/70">
+                  <span className="mt-3 font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-[#B5945B]">
                     {unit.label}
                   </span>
                 </div>
               ))}
             </div>
           )}
+
+          <p className="mt-10 text-center font-serif italic text-xl sm:text-2xl text-[#B5945B]">
+            Until We Celebrate Together
+          </p>
         </div>
 
         <KasavuDoubleLine reverse />

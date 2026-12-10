@@ -41,6 +41,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+.font-lora {
+  font-family: var(--font-lora), Georgia, "Times New Roman", serif;
+}
+
 ::selection {
   background-color: rgba(181, 148, 91, 0.25);
   color: #192A21;
