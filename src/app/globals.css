@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: only light;
   --background: #F4F1EA;
   --foreground: #192A21;
 }
@@ -21,6 +22,7 @@
 }
 
 html {
+  color-scheme: only light;
   scroll-behavior: smooth;
   background-color: #F4F1EA;
   color: #192A21;

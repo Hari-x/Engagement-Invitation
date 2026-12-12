@@ -93,7 +93,10 @@ export function DressCodeSection() {
               <div className="w-full p-1.5 bg-[#F4F1EA] border border-[#B5945B]/45 hover:border-[#B5945B] shadow-[0_6px_18px_rgba(25,42,33,0.06)] transition-colors duration-200">
                 <div
                   className="aspect-[3/4] w-full ring-1 ring-inset ring-black/5"
-                  style={{ backgroundColor: swatch.hex }}
+                  style={{
+                    backgroundColor: swatch.hex,
+                    forcedColorAdjust: "none",
+                  }}
                   aria-label={`${swatch.name} colour swatch`}
                 />
               </div>

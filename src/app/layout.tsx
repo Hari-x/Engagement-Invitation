@@ -51,7 +51,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#192A21",
+  colorScheme: "light",
+  themeColor: "#F4F1EA",
   width: "device-width",
   initialScale: 1,
 };
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      style={{ colorScheme: "light" }}
       className={`${cormorant.variable} ${manrope.variable} ${lora.variable} h-full`}
     >
       <body className="min-h-full bg-linen text-palm font-sans antialiased">
