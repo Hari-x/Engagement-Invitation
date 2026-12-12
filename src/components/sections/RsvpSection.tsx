@@ -143,14 +143,16 @@ export function RsvpSection() {
   }>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submittedResponse, setSubmittedResponse] =
-    useState<RsvpResponseValue | null>(null);
+  const [submittedState, setSubmittedState] = useState<{
+    response: RsvpResponseValue;
+    updated: boolean;
+  } | null>(null);
 
   const isSubmittingRef = useRef(false);
   const shouldReduceMotion = useReducedMotion();
 
   const handleSelectOption = (choice: RsvpResponseValue) => {
-    if (isSubmitting || submittedResponse) return;
+    if (isSubmitting || submittedState) return;
     setSelectedResponse(choice);
     setSubmitError(null);
   };
@@ -180,20 +182,24 @@ export function RsvpSection() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          guestName: nameCheck.value,
-          phoneNumber: phoneCheck.normalized,
-          response: selectedResponse,
-          message: wishes.trim() || undefined,
+          name: nameCheck.value,
+          phone: phoneCheck.normalized,
+          response:
+            selectedResponse === "YES"
+              ? "Joyfully Accepts"
+              : "Regretfully Declines",
+          guests: selectedResponse === "YES" ? 1 : 0,
+          message: wishes.trim(),
         }),
       });
 
       const data = (await res.json().catch(() => null)) as {
-        ok?: boolean;
+        success?: boolean;
+        status?: "created" | "updated";
         error?: string;
-        response?: RsvpResponseValue;
       } | null;
 
-      if (!res.ok || !data?.ok) {
+      if (!res.ok || !data?.success) {
         setSubmitError(
           data?.error ||
             "We couldn't submit your RSVP right now. Please try again."
@@ -210,7 +216,10 @@ export function RsvpSection() {
         });
       }
 
-      setSubmittedResponse(selectedResponse);
+      setSubmittedState({
+        response: selectedResponse,
+        updated: data.status === "updated",
+      });
     } catch {
       setSubmitError(
         "Unable to reach the server. Please check your connection and try again."
@@ -327,7 +336,7 @@ export function RsvpSection() {
               </div>
 
               <AnimatePresence mode="wait">
-                {submittedResponse ? (
+                {submittedState ? (
                   <motion.div
                     key="rsvp-thank-you"
                     initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
@@ -341,14 +350,22 @@ export function RsvpSection() {
                       <Check className="w-4 h-4" />
                     </div>
                     <p className="font-serif text-2xl sm:text-3xl text-[#192A21] tracking-[-0.01em]">
-                      {submittedResponse === "YES"
-                        ? `Thank you, ${guestName.trim()}! We're delighted that you'll be joining us.`
-                        : `Thank you for letting us know, ${guestName.trim()}. We'll miss celebrating with you.`}
+                      {submittedState.updated
+                        ? submittedState.response === "YES"
+                          ? `Your RSVP has been updated, ${guestName.trim()}! We're delighted that you'll be joining us.`
+                          : `Your RSVP has been updated, ${guestName.trim()}. We'll miss celebrating with you.`
+                        : submittedState.response === "YES"
+                          ? `Thank you, ${guestName.trim()}! We're delighted that you'll be joining us.`
+                          : `Thank you for letting us know, ${guestName.trim()}. We'll miss celebrating with you.`}
                     </p>
                     <p className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#3E4F45]">
-                      {submittedResponse === "YES"
-                        ? "Response Confirmed · 7 February 2027"
-                        : "Response Recorded"}
+                      {submittedState.updated
+                        ? submittedState.response === "YES"
+                          ? "Response Updated · 7 February 2027"
+                          : "Response Updated"
+                        : submittedState.response === "YES"
+                          ? "Response Confirmed · 7 February 2027"
+                          : "Response Recorded"}
                     </p>
                   </motion.div>
                 ) : (

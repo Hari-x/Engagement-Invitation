@@ -6,6 +6,7 @@ export interface DevRsvpRecord {
   guestName: string;
   phoneNumber: string;
   response: RsvpResponseValue;
+  message?: string;
   submissionDate: string;
   submissionTime: string;
 }
@@ -37,18 +38,21 @@ async function readStore(): Promise<DevRsvpRecord[]> {
 
 export async function recordDevRsvp(
   entry: DevRsvpRecord
-): Promise<{ status: "SUCCESS" | "DUPLICATE" }> {
+): Promise<{ status: "SUCCESS" | "UPDATED" }> {
   return withDevLock(async () => {
     const records = await readStore();
-    const alreadyExists = records.some(
+    const existingIndex = records.findIndex(
       (record) => record.phoneNumber === entry.phoneNumber
     );
 
-    if (alreadyExists) {
-      return { status: "DUPLICATE" };
+    let status: "SUCCESS" | "UPDATED" = "SUCCESS";
+    if (existingIndex !== -1) {
+      records[existingIndex] = entry;
+      status = "UPDATED";
+    } else {
+      records.push(entry);
     }
 
-    records.push(entry);
     await fs.mkdir(DEV_STORE_DIR, { recursive: true });
     await fs.writeFile(
       DEV_STORE_PATH,
@@ -56,6 +60,6 @@ export async function recordDevRsvp(
       "utf8"
     );
 
-    return { status: "SUCCESS" };
+    return { status };
   });
 }

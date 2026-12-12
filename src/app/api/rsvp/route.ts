@@ -1,169 +1,155 @@
 import { NextResponse } from "next/server";
-import {
-  formatIstTimestamp,
-  normalizeIndianPhone,
-  validateGuestName,
-  type RsvpResponseValue,
-} from "@/lib/rsvp-validation";
-import { recordDevRsvp } from "@/lib/rsvp-dev-store";
 
 interface RsvpRequestBody {
+  name?: unknown;
   guestName?: unknown;
+  phone?: unknown;
   phoneNumber?: unknown;
   response?: unknown;
+  guests?: unknown;
   message?: unknown;
 }
 
-const DUPLICATE_MESSAGE =
-  "This phone number has already been used to submit an RSVP.";
+type CanonicalResponse = "Joyfully Accepts" | "Regretfully Declines";
+
+function normalizeResponse(raw: unknown): CanonicalResponse | null {
+  if (typeof raw !== "string") return null;
+  const val = raw.trim();
+  if (val === "Joyfully Accepts" || val.toUpperCase() === "YES") {
+    return "Joyfully Accepts";
+  }
+  if (val === "Regretfully Declines" || val.toUpperCase() === "NO") {
+    return "Regretfully Declines";
+  }
+  return null;
+}
 
 export async function POST(request: Request) {
+  const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim();
+  if (!webhookUrl) {
+    console.error("[RSVP] Missing GOOGLE_SHEETS_WEBHOOK_URL environment variable.");
+    return NextResponse.json(
+      { error: "RSVP service is not configured." },
+      { status: 500 }
+    );
+  }
+
   let body: RsvpRequestBody;
   try {
     body = (await request.json()) as RsvpRequestBody;
   } catch {
     return NextResponse.json(
-      { ok: false, error: "Invalid request payload." },
+      { error: "Invalid request payload." },
       { status: 400 }
     );
   }
 
-  const rawResponse =
-    typeof body.response === "string" ? body.response.trim().toUpperCase() : "";
-  if (rawResponse !== "YES" && rawResponse !== "NO") {
+  const rawName =
+    typeof body.name === "string"
+      ? body.name
+      : typeof body.guestName === "string"
+        ? body.guestName
+        : "";
+  const name = rawName.trim();
+  if (!name) {
     return NextResponse.json(
-      { ok: false, error: "Please select whether you will be attending." },
-      { status: 400 }
-    );
-  }
-  const responseValue: RsvpResponseValue = rawResponse;
-
-  const rawName = typeof body.guestName === "string" ? body.guestName : "";
-  const nameResult = validateGuestName(rawName);
-  if (!nameResult.valid) {
-    return NextResponse.json(
-      { ok: false, error: nameResult.error },
+      { error: "Please enter your name." },
       { status: 400 }
     );
   }
 
-  const rawPhone = typeof body.phoneNumber === "string" ? body.phoneNumber : "";
-  const phoneResult = normalizeIndianPhone(rawPhone);
-  if (!phoneResult.valid) {
+  const rawPhone =
+    typeof body.phone === "string"
+      ? body.phone
+      : typeof body.phoneNumber === "string"
+        ? body.phoneNumber
+        : "";
+  const phone = rawPhone.trim();
+  if (phone.replace(/\D/g, "").length < 10) {
     return NextResponse.json(
-      { ok: false, error: phoneResult.error },
+      { error: "Please enter a valid phone number." },
+      { status: 400 }
+    );
+  }
+
+  const response = normalizeResponse(body.response);
+  if (!response) {
+    return NextResponse.json(
+      { error: "Please select whether you will be attending." },
       { status: 400 }
     );
   }
 
   const message =
     typeof body.message === "string" ? body.message.trim().slice(0, 280) : "";
-
-  const { submissionDate, submissionTime } = formatIstTimestamp();
-  const payload = {
-    guestName: nameResult.value,
-    phoneNumber: phoneResult.normalized,
-    response: responseValue,
-    message,
-    submissionDate,
-    submissionTime,
-  };
-
-  const appsScriptUrl =
-    process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim() ||
-    process.env.GOOGLE_APPS_SCRIPT_URL?.trim();
-  const webhookSecret = process.env.RSVP_WEBHOOK_SECRET?.trim() ?? "";
-
-  if (!appsScriptUrl) {
-    if (process.env.NODE_ENV === "production") {
-      return NextResponse.json(
-        {
-          ok: false,
-          error:
-            "RSVP service is not connected to Google Sheets yet. Please contact the hosts.",
-        },
-        { status: 503 }
-      );
-    }
-
-    // Development-only mutex-protected local store so the full RSVP & duplicate
-    // prevention flow can be tested before Google Apps Script is authorized.
-    const devResult = await recordDevRsvp(payload);
-    if (devResult.status === "DUPLICATE") {
-      return NextResponse.json(
-        { ok: false, code: "DUPLICATE", error: DUPLICATE_MESSAGE },
-        { status: 409 }
-      );
-    }
-
-    return NextResponse.json({
-      ok: true,
-      response: responseValue,
-      mode: "development-local",
-    });
-  }
+  const guests =
+    response === "Regretfully Declines" ? 0 : Number(body.guests || 1);
 
   try {
-    const upstream = await fetch(appsScriptUrl, {
+    const upstream = await fetch(webhookUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        ...payload,
-        secret: webhookSecret,
-      }),
+      redirect: "follow",
       cache: "no-store",
+      body: JSON.stringify({
+        name,
+        phone,
+        response,
+        guests,
+        message,
+      }),
     });
 
-    const data = (await upstream.json().catch(() => null)) as {
-      status?: string;
-      message?: string;
-    } | null;
-
-    if (!upstream.ok || !data) {
+    const text = await upstream.text();
+    let result: { status?: string; message?: string } | null = null;
+    try {
+      result = JSON.parse(text) as { status?: string; message?: string };
+    } catch {
+      console.error("[RSVP] Failed to parse Apps Script response:", upstream.status, text);
       return NextResponse.json(
-        {
-          ok: false,
-          error:
-            "Unable to record your RSVP right now. Please try again in a moment.",
-        },
-        { status: 502 }
+        { error: "Unable to record your RSVP right now. Please try again." },
+        { status: 500 }
       );
     }
 
-    if (data.status === "DUPLICATE") {
+    if (!upstream.ok || !result || result.status === "error") {
+      console.error(
+        "[RSVP] Apps Script error:",
+        upstream.status,
+        result?.message || text
+      );
       return NextResponse.json(
-        { ok: false, code: "DUPLICATE", error: DUPLICATE_MESSAGE },
-        { status: 409 }
+        { error: "Unable to record your RSVP right now. Please try again." },
+        { status: 500 }
       );
     }
 
-    if (data.status !== "SUCCESS") {
+    const normalizedStatus =
+      result.status === "updated" || result.status === "UPDATED"
+        ? "updated"
+        : result.status === "created" || result.status === "SUCCESS"
+          ? "created"
+          : null;
+
+    if (!normalizedStatus) {
+      console.error("[RSVP] Unexpected Apps Script status:", text);
       return NextResponse.json(
-        {
-          ok: false,
-          error:
-            data.message ||
-            "Unable to record your RSVP right now. Please try again.",
-        },
+        { error: "Unable to record your RSVP right now. Please try again." },
         { status: 500 }
       );
     }
 
     return NextResponse.json({
-      ok: true,
-      response: responseValue,
-      mode: "google-sheets",
+      success: true,
+      status: normalizedStatus,
     });
-  } catch {
+  } catch (err) {
+    console.error("[RSVP] Fetch to Apps Script failed:", err);
     return NextResponse.json(
-      {
-        ok: false,
-        error:
-          "Network error while submitting your RSVP. Please try again shortly.",
-      },
-      { status: 502 }
+      { error: "Unable to record your RSVP right now. Please try again." },
+      { status: 500 }
     );
   }
 }

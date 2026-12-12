@@ -140,21 +140,22 @@ function doPost(e) {
     }
 
     const lastRow = sheet.getLastRow();
+    let targetRow = lastRow + 1;
+    let isUpdate = false;
+
     if (lastRow >= 2) {
       const existingPhones = sheet
         .getRange(2, 2, lastRow - 1, 1)
         .getValues()
         .map((row) => normalizeIndianPhone(String(row[0] || "")));
 
-      if (existingPhones.indexOf(phoneNumber) !== -1) {
-        return jsonResponse({
-          status: "DUPLICATE",
-          message: "This phone number has already been used to submit an RSVP.",
-        });
+      const existingIndex = existingPhones.indexOf(phoneNumber);
+      if (existingIndex !== -1) {
+        targetRow = existingIndex + 2;
+        isUpdate = true;
       }
     }
 
-    const targetRow = lastRow + 1;
     const now = new Date();
     const fallbackDate = Utilities.formatDate(now, "Asia/Kolkata", "dd MMM yyyy");
     const fallbackTime = Utilities.formatDate(now, "Asia/Kolkata", "hh:mm:ss a");
@@ -174,7 +175,7 @@ function doPost(e) {
 
     SpreadsheetApp.flush();
 
-    return jsonResponse({ status: "SUCCESS" });
+    return jsonResponse({ status: isUpdate ? "UPDATED" : "SUCCESS", updated: isUpdate });
   } catch (err) {
     return jsonResponse({
       status: "ERROR",
